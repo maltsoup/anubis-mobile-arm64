@@ -23,6 +23,29 @@ The jar bundles these Fabric API modules as nested jars:
 Copyright (c) FabricMC contributors. License: **Apache-2.0**. The license text
 is included inside each nested jar and in `build/licenses/Apache-2.0.txt`.
 
+## Vexon 1.0.0 (VexonFix build only)
+
+The `Anubis-1.0-Mobile-ARM64-VexonFix.jar` build embeds
+`Vexon-1.0.0-Mobile-Fix.jar` as a nested Fabric mod.
+
+- Original **Vexon 1.0.0** by **3000IQPlay the haxor**
+- License declared in Vexon's `fabric.mod.json`: **CC0-1.0**
+  ("CC0-1.0 (I approve of this license)")
+- Patch source: <https://github.com/maltsoup/vexon-mobile-fix>
+- Patch license: **CC0-1.0**
+- Full CC0 text: `build/licenses/CC0-1.0.txt`
+
+Vexon itself embeds two libraries:
+
+| Library | Version | License | Source |
+|---|---|---|---|
+| DiscordIPC | `e29d6d8` | Apache-2.0 | <https://github.com/jagrosh/DiscordIPC> |
+| JSON in Java | `20171018` | JSON License | <https://www.json.org/license.html>, Copyright (c) 2002 JSON.org |
+
+The Apache-2.0 text is in `build/licenses/Apache-2.0.txt`; the JSON License
+text is in `build/licenses/JSON-LICENSE.txt`. The nested Vexon jar also
+contains the upstream libraries in its own `META-INF/jars/` directory.
+
 ## Dear ImGui
 
 - Copyright (c) 2014-2024 Omar Cornut

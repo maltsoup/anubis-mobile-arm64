@@ -1,5 +1,6 @@
-# Release artifact (published as a GitHub Release asset, not committed)
+# Release artifacts (published as GitHub Release assets, not committed)
 /Anubis-1.0-Mobile-ARM64.jar
+/Anubis-1.0-Mobile-ARM64-VexonFix.jar
 
 # Local build work
 /build/.work-jar/

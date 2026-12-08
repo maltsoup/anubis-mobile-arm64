@@ -8,15 +8,22 @@ An unofficial, **GPL-3.0-only** fork of **Anubis Client 1.0** for **Minecraft Ja
 
 The official jar ships an x86-64 ImGui native. On Android/Pojav (aarch64) it fails with `UnsatisfiedLinkError` when the ImGui UI is first initialized. This fork adds an **arm64 build of the same imgui-java 1.90.0 native** and selects it automatically on aarch64. The client itself is otherwise unchanged.
 
+The optional **VexonFix** build additionally embeds a patched **Vexon 1.0.0** as a nested Fabric mod. It fixes the `java.awt.HeadlessException` crash that occurs after clicking a module's **Bind: ...** row and pressing a key on Pojav/Android. See [Vexon keybind fix](#vexon-keybind-fix).
+
 > Tested statically, not yet on a physical Android device. See “Verification” below.
 
 ## Download
 
-Get the ready-to-install jar from the [latest release](https://github.com/maltsoup/anubis-mobile-arm64/releases/latest):
+The [latest release](https://github.com/maltsoup/anubis-mobile-arm64/releases/latest) has two builds:
 
-- `Anubis-1.0-Mobile-ARM64.jar`
+| Build | Use it if |
+|---|---|
+| `Anubis-1.0-Mobile-ARM64-VexonFix.jar` | You use Vexon. One jar contains Anubis plus the patched Vexon 1.0.0 mod. |
+| `Anubis-1.0-Mobile-ARM64.jar` | You do not use Vexon, or you install the standalone Vexon fix yourself. |
 
-You only need the original `Anubis Client 1.0.jar` if you want to rebuild the patch yourself; see [Building](#building).
+**Do not install a separate `Vexon-1.0.0.jar` or `Vexon-1.0.0-Mobile-Fix.jar` with the VexonFix build.** It already contains Vexon, and two jars with mod id `vexon` will prevent Fabric from launching.
+
+The standalone Vexon fix (for the Anubis-only build) is at [maltsoup/vexon-mobile-fix](https://github.com/maltsoup/vexon-mobile-fix). You only need the original `Anubis Client 1.0.jar` if you want to rebuild the patch yourself; see [Building](#building).
 
 ---
 
@@ -27,26 +34,33 @@ You only need the original `Anubis Client 1.0.jar` if you want to rebuild the pa
 | Device | Android **arm64-v8a** (most phones from the last several years) |
 | Launcher | **PojavLauncher arm64-v8a build** (or another Java-on-Android launcher with a full Java 21 arm64 runtime) |
 | Game | Minecraft Java **1.21.11** |
-| Loader | **Fabric Loader 0.16.0+** |
+| Loader | **Fabric Loader 0.18.4+** for the VexonFix build; **0.16.0+** for the Anubis-only build |
 | API | **Fabric API for 1.21.11** (>= 0.140.0) |
 | Java | **Java 21** runtime selected in Pojav |
 | RAM | 2–4 GB allocated to the instance |
 | Renderer | **Zink** recommended; VirGL may work |
 
-Anubis is a client utility mod, not a Bedrock add-on. It cannot run in Minecraft Bedrock/PE; Pojav is the Java-on-Android path.
+The VexonFix build embeds Vexon 1.0.0, which requires Fabric Loader 0.18.4 or newer. Anubis is a client utility mod, not a Bedrock add-on. It cannot run in Minecraft Bedrock/PE; Pojav is the Java-on-Android path.
 
 ---
 
 ## Installation (PojavLauncher)
 
+### VexonFix build (recommended if you use Vexon)
+
 1. Install **PojavLauncher** (arm64-v8a build) and create a **1.21.11 + Fabric** installation.
-2. Remove any existing official `Anubis Client 1.0.jar` from `mods/`; it has the same mod id and cannot be installed alongside this fork.
-3. In Pojav's settings, select a **Java 21** runtime (install one from Pojav's runtime manager if needed).
-4. Download **Fabric API** for 1.21.11 (version **0.140.0 or newer**) and place it in the instance's `mods/` folder. The jar bundles several Fabric API modules, but it still declares a dependency on the `fabric-api` umbrella mod, so the full Fabric API is required.
-5. Copy **`Anubis-1.0-Mobile-ARM64.jar`** into the same `mods/` folder.
-6. Set the renderer to **Zink** and allocate **2–4 GB RAM**.
-7. Launch the game. The first launch extracts the arm64 ImGui native into the app's temporary directory; this can take a few seconds.
-8. Open the Anubis menu with its keybind (see **Options → Controls**) or use the HUD.
+2. Remove every existing Anubis jar from `mods/` (`Anubis Client 1.0.jar`, `Anubis-1.0-Mobile-ARM64.jar`, and any older fork). They all use mod id `anubisplus`.
+3. Remove every standalone Vexon jar from `mods/` (`Vexon-1.0.0.jar`, `Vexon-1.0.0-Mobile-Fix.jar`, or any other build). The VexonFix jar already contains Vexon; a second `vexon` mod id will stop Fabric.
+4. In Pojav's settings, select a **Java 21** runtime (install one from Pojav's runtime manager if needed).
+5. Download **Fabric API** for 1.21.11 (version **0.140.0 or newer**) and place it in the instance's `mods/` folder. The jar bundles several Fabric API modules, but it still declares a dependency on the `fabric-api` umbrella mod, so the full Fabric API is required.
+6. Copy **`Anubis-1.0-Mobile-ARM64-VexonFix.jar`** into the same `mods/` folder.
+7. Set the renderer to **Zink** and allocate **2–4 GB RAM**.
+8. Launch the game. The first launch extracts the arm64 ImGui native into the app's temporary directory; this can take a few seconds.
+9. Open the Vexon menu (default **RShift**), expand a module, click **Bind: ...**, and press a key. The label should render without crashing.
+
+### Anubis-only build
+
+Follow the same steps, but use `Anubis-1.0-Mobile-ARM64.jar` and keep the Vexon jar you want. To fix Vexon's keybind crash with this build, replace your Vexon jar with `Vexon-1.0.0-Mobile-Fix.jar` from [maltsoup/vexon-mobile-fix](https://github.com/maltsoup/vexon-mobile-fix).
 
 Do **not** install mods from the original client's `breaks` list (Embeddium, VulkanMod, Sodium addons, etc.); Fabric will refuse to launch while they are present.
 
@@ -54,11 +68,27 @@ Do **not** install mods from the original client's `breaks` list (Embeddium, Vul
 
 ## What was changed
 
+The **Anubis-only** jar (`Anubis-1.0-Mobile-ARM64.jar`) contains changes 1–5. The **VexonFix** jar (`Anubis-1.0-Mobile-ARM64-VexonFix.jar`) is that jar plus change 6.
+
 1. **Added `libimgui-java64-arm64.so`** to `META-INF/jars/imgui-java-natives-linux-1.90.0.jar`, next to the original x86-64 native. The arm64 library is built from imgui-java **v1.90.0** source with **Android NDK r27b**, API 21, and 16 KB page alignment.
 2. **Added `net.anubis.client.mobile.MobileNativeBootstrap`** as a Fabric `preLaunch` entrypoint. On Linux/Android **aarch64** it sets `imgui.library.name=libimgui-java64-arm64.so`; on desktop it does nothing, so the original natives are used.
 3. **Removed the jar signature** (`META-INF/ANUBIS.SF`, `META-INF/ANUBIS.EC`, and per-entry digests). A modified jar cannot keep the original signature.
 4. **Disabled the original build-integrity kill switch and title-screen warning** (`OfficialBuild.check`, `stopIfModified`, `state`). The original code stops modified jars; this is required for the fork to launch at all.
-5. No other classes, modules, assets, configs, or mixins were changed. The original x86-64, macOS, and Windows ImGui natives are still present, so native selection on desktop is unchanged; full desktop gameplay was not re-tested.
+5. No other Anubis classes, modules, assets, configs, or mixins were changed. The original x86-64, macOS, and Windows ImGui natives are still present, so native selection on desktop is unchanged; full desktop gameplay was not re-tested.
+6. **VexonFix build only:** added `META-INF/jars/Vexon-1.0.0-Mobile-Fix.jar` and listed it in `fabric.mod.json`'s `jars` array. The bundle also requires `fabricloader >=0.18.4` and `vexon >=1.0.0`. Fabric Loader loads both mods from the one jar; Vexon's own nested DiscordIPC/JSON libraries are discovered recursively.
+
+## Vexon keybind fix
+
+Anubis itself contains no `com.vexon` classes. The crash is inside the separate Vexon mod, so the fix is a patched Vexon jar nested inside the Anubis bundle.
+
+| Item | Detail |
+|---|---|
+| Crash | `java.awt.HeadlessException` while rendering `Bind: ...` after a keybind is selected |
+| Stack | `FontDesignMetrics.getDefaultFrc` → `Font.getStringBounds` → `com.vexon.util.render.CustomFontRenderer.loadGlyph` |
+| Cause | Vexon asked AWT for font metrics; Pojav reports a non-headless AWT environment whose default screen device is unavailable |
+| Fix | `GlyphVector` measurement and outline fill, failure-tolerant glyph cache, vanilla `TextRenderer` fallback |
+| Embedded jar | `Vexon-1.0.0-Mobile-Fix.jar`, SHA-256 `2866e8a46cfe679c62d6ee727952636c19182489762e5b20a96ea72a93430024` |
+| Patch source | <https://github.com/maltsoup/vexon-mobile-fix> |
 
 ## Repository layout
 
@@ -68,10 +98,11 @@ Do **not** install mods from the original client's `breaks` list (Embeddium, Vul
 | `build/MobileNativeBootstrap.java` | Fabric `preLaunch` entrypoint that selects the ARM64 native |
 | `build/build-imgui-android.sh` | Builds `libimgui-java64-arm64.so` with Android NDK r27b |
 | `build/build-jar.sh` | Applies the patch to `Anubis Client 1.0.jar` |
+| `build/bundle-vexon-fix.py` | Nests the patched Vexon jar inside the Anubis jar and records the dependency |
 | `build/libimgui-java64-arm64.so` | Prebuilt ARM64 native used by the release jar |
 | `build/imgui-jni-src-v1.90.0.tar.gz` | JNI wrapper/native sources for imgui-java 1.90.0 |
-| `build/licenses/` | Full MIT and Apache-2.0 license texts |
-| `SHA256SUMS.txt` | Checksums for the jar, native, and JNI source tarball |
+| `build/licenses/` | MIT, Apache-2.0, CC0-1.0, and JSON license texts |
+| `SHA256SUMS.txt` | Checksums for the release jars, native, JNI source tarball, and nested Vexon jar |
 
 ## Building
 
@@ -85,12 +116,28 @@ cd build
 
 The patcher expects the official 1.0 jar with SHA-256 `e60968d360d57e8cfcd68bb127f6f56c7801ddebcff331827102596a209b15f1`.
 
+To build the VexonFix variant, download `Vexon-1.0.0-Mobile-Fix.jar` from the [Vexon fix release](https://github.com/maltsoup/vexon-mobile-fix/releases/latest) and run:
+
+```bash
+python3 bundle-vexon-fix.py \
+  --anubis ../Anubis-1.0-Mobile-ARM64.jar \
+  --vexon /path/to/Vexon-1.0.0-Mobile-Fix.jar \
+  --out ../Anubis-1.0-Mobile-ARM64-VexonFix.jar
+```
+
+The script verifies the Anubis ARM64 jar (`d02000b35bbfc43e63267171ca3e38a1c023b81219a78b519b40146670822493`) and the Vexon fix jar (`2866e8a46cfe679c62d6ee727952636c19182489762e5b20a96ea72a93430024`) before writing the combined jar.
+
 ---
 
 ## Verification
 
 - Original jar SHA-256: `e60968d360d57e8cfcd68bb127f6f56c7801ddebcff331827102596a209b15f1` (the 20.1 MB Trillium 1.0 upload).
-- Patched jar SHA-256: see `SHA256SUMS.txt`.
+- Patched Anubis-only jar SHA-256: see `SHA256SUMS.txt`.
+- VexonFix bundle SHA-256: see `SHA256SUMS.txt`.
+- Bundle diff: only `fabric.mod.json` changed among existing entries, and one entry was added (`META-INF/jars/Vexon-1.0.0-Mobile-Fix.jar`). The other **1,381** Anubis file entries are byte-identical.
+- Embedded Vexon jar SHA-256: `2866e8a46cfe679c62d6ee727952636c19182489762e5b20a96ea72a93430024`; it contains the patched `CustomFontRenderer` and `HeadlessFontMetrics`.
+- Headless integration test on the embedded jar: `getWidth("Bind: ...")` = **23**; `loadGlyph("Bind: ...")` returns a **26×10** glyph; forced loader failure returns `null` and the fallback does not throw.
+- Fabric Loader nested-jar discovery: the bundle's `fabric.mod.json` lists the Vexon jar, and the Vexon jar's own `jars` list contains DiscordIPC and JSON. Checked against Fabric Loader **0.18.4** and **0.19.2** source.
 - Arm64 native: **ELF64 AArch64**, Android **21**, `LOAD` alignment **0x4000** (16 KB), dependencies `libandroid/liblog/libm/libdl/libc`.
 - Exported JNI symbol set exactly matches the desktop imgui-java 1.90.0 native: **3883 `Java_imgui_*` symbols**, no missing/extra.
 - Strong undefined symbols resolve against Android API 21 `libc/libm/libdl/liblog/libandroid`; `memfd_create` is a **weak** reference (optional).
@@ -105,7 +152,8 @@ The patcher expects the official 1.0 jar with SHA-256 `e60968d360d57e8cfcd68bb12
 - **arm64 only.** There is no armeabi-v7a or x86 Android build. If your PojavLauncher is the 32-bit `armeabi-v7a` build (`os.arch=armv7l`), this jar will not load. The original desktop natives are retained.
 - **Renderer matters.** The ImGui GL3 backend needs desktop OpenGL 3.2+ features. Zink provides them; GL4ES may not. Minecraft 1.21.11 itself also needs a modern GL context.
 - **Discord Rich Presence** uses Unix domain sockets and may not work on Android. If it errors, leave the module disabled.
-- Some modules use `java.awt` for image/font processing. Pojav's JRE includes headless AWT; if a specific module crashes, disable that module.
+- Some modules use `java.awt` for image/font processing. The VexonFix build patches Vexon's `CustomFontRenderer`; other mods that use AWT fonts may still hit the same Pojav limitation.
+- **The VexonFix build embeds Vexon 1.0.0.** Remove every standalone Vexon jar from `mods/`; two jars with mod id `vexon` prevent Fabric from launching.
 - The original client lists several incompatible mods in `fabric.mod.json`. Keep those uninstalled.
 - This is an unofficial fork. Do not report fork bugs to the original author without first checking whether they reproduce with the official jar.
 
@@ -125,11 +173,12 @@ Look for `UnsatisfiedLinkError`, `dlopen`, `imgui`, or `libimgui-java64-arm64.so
 ## Credits and license
 
 - **Anubis Client 1.0** by **4ldenz** — **GPL-3.0-only**. Original repo link from `fabric.mod.json`: <https://github.com/4ldenz/Anubis-client> (currently unavailable/404).
+- **Vexon 1.0.0** by **3000IQPlay the haxor** — **CC0-1.0** according to its `fabric.mod.json`. The VexonFix build embeds a patched copy; the patch source is at <https://github.com/maltsoup/vexon-mobile-fix>. Vexon's nested DiscordIPC is **Apache-2.0** and JSON in Java is under the **JSON License**; texts are in `build/licenses/`.
 - **imgui-java** by Ilya "SpaiR" Prymshyts — **MIT**.
 - **Dear ImGui** by Omar Cornut — **MIT**.
 - Bundled **Fabric API** modules — **Apache-2.0**; texts are in `build/licenses/` and inside the nested jars.
 - Bundled ImGui extensions (imnodes, ImGuizmo, ImPlot, imgui-node-editor, ImGuiColorTextEdit, imgui_club, imgui-knobs) — MIT; their license texts are in `build/licenses/`, and their notices are reproduced in `THIRD_PARTY_LICENSES.md`.
-- This fork's patches and bootstrap are released under **GPL-3.0-only**, matching the original.
+- This fork's patches and bootstrap are released under **GPL-3.0-only**, matching the original. The embedded Vexon patch remains available under **CC0-1.0**.
 
 The original Anubis source is not publicly available at the time of writing (the GitHub URL returns 404). This package therefore ships the **complete set of changes as source** in `build/`, plus the full native source used for the arm64 library. The patch applies to the official 1.0 jar.
 

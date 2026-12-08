@@ -8,6 +8,7 @@ This directory contains everything needed to reproduce the binary changes:
 - `imgui-jni-src-v1.90.0.tar.gz` — generated JNI wrapper sources for imgui-java v1.90.0.
 - `build-imgui-android.sh` — builds `libimgui-java64-arm64.so` with Android NDK r27b.
 - `build-jar.sh` — applies `PatchAnubis` to an official jar.
+- `bundle-vexon-fix.py` — nests the patched Vexon 1.0.0 jar inside the built Anubis jar.
 
 ## Prerequisites
 
@@ -87,7 +88,34 @@ The manifest's other attributes (including the `Fabric-Loom-*` metadata) are
 preserved. The original x86-64 native and the macOS/Windows natives are kept, so
 the same jar still works on desktop x86-64.
 
-## 3. Verify
+## 3. Bundle the Vexon fix (optional)
+
+The VexonFix build uses the patched Vexon jar from
+<https://github.com/maltsoup/vexon-mobile-fix/releases/latest>. Download
+`Vexon-1.0.0-Mobile-Fix.jar` and run:
+
+```bash
+python3 bundle-vexon-fix.py \
+  --anubis ../Anubis-1.0-Mobile-ARM64.jar \
+  --vexon /path/to/Vexon-1.0.0-Mobile-Fix.jar \
+  --out ../Anubis-1.0-Mobile-ARM64-VexonFix.jar
+```
+
+The script checks the Anubis ARM64 jar SHA-256
+`d02000b35bbfc43e63267171ca3e38a1c023b81219a78b519b40146670822493` and the
+Vexon fix SHA-256
+`2866e8a46cfe679c62d6ee727952636c19182489762e5b20a96ea72a93430024`, then:
+
+1. Adds `META-INF/jars/Vexon-1.0.0-Mobile-Fix.jar`.
+2. Appends it to the `jars` array in `fabric.mod.json`.
+3. Raises the Fabric Loader dependency to `>=0.18.4` and adds a
+   `vexon >=1.0.0` dependency.
+4. Copies every other Anubis entry byte-for-byte and tests the resulting zip.
+
+The nested Vexon jar keeps its own `META-INF/jars/` libraries (DiscordIPC and
+JSON), which Fabric Loader discovers recursively.
+
+## 4. Verify
 
 ```bash
 unzip -t "Anubis-1.0-Mobile-ARM64.jar"
@@ -128,8 +156,26 @@ java -cp /tmp:/tmp/binding.jar:/tmp/natives.jar TestImGui
 # ImGui version: 1.90.9
 ```
 
+Verify the VexonFix bundle:
+
+```bash
+unzip -t "Anubis-1.0-Mobile-ARM64-VexonFix.jar"
+unzip -p "Anubis-1.0-Mobile-ARM64-VexonFix.jar" fabric.mod.json \
+  | python3 -m json.tool | grep -A1 Vexon
+unzip -p "Anubis-1.0-Mobile-ARM64-VexonFix.jar" \
+  META-INF/jars/Vexon-1.0.0-Mobile-Fix.jar > /tmp/vexon-fix.jar
+sha256sum /tmp/vexon-fix.jar
+# 2866e8a46cfe679c62d6ee727952636c19182489762e5b20a96ea72a93430024
+unzip -t /tmp/vexon-fix.jar
+```
+
 ## License
 
 The Anubis fork and these scripts are GPL-3.0-only, matching the original
 project's `fabric.mod.json`. The imgui-java and Dear ImGui sources are MIT; see
 `licenses/` and the headers in the JNI source tarball.
+
+The optional embedded Vexon 1.0.0 mod and its patch are CC0-1.0; Vexon's nested
+DiscordIPC is Apache-2.0 and JSON in Java is under the JSON License. See
+`licenses/CC0-1.0.txt`, `licenses/Apache-2.0.txt`, and
+`licenses/JSON-LICENSE.txt`.
