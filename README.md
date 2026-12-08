@@ -14,7 +14,7 @@ The official jar ships an x86-64 ImGui native. On Android/Pojav (aarch64) it fai
 
 Get the ready-to-install jar from the [latest release](https://github.com/maltsoup/anubis-mobile-arm64/releases/latest):
 
-- `Anubis Client 1.0 Mobile ARM64.jar`
+- `Anubis-1.0-Mobile-ARM64.jar`
 
 You only need the original `Anubis Client 1.0.jar` if you want to rebuild the patch yourself; see [Building](#building).
 
@@ -43,7 +43,7 @@ Anubis is a client utility mod, not a Bedrock add-on. It cannot run in Minecraft
 2. Remove any existing official `Anubis Client 1.0.jar` from `mods/`; it has the same mod id and cannot be installed alongside this fork.
 3. In Pojav's settings, select a **Java 21** runtime (install one from Pojav's runtime manager if needed).
 4. Download **Fabric API** for 1.21.11 (version **0.140.0 or newer**) and place it in the instance's `mods/` folder. The jar bundles several Fabric API modules, but it still declares a dependency on the `fabric-api` umbrella mod, so the full Fabric API is required.
-5. Copy **`Anubis Client 1.0 Mobile ARM64.jar`** into the same `mods/` folder.
+5. Copy **`Anubis-1.0-Mobile-ARM64.jar`** into the same `mods/` folder.
 6. Set the renderer to **Zink** and allocate **2–4 GB RAM**.
 7. Launch the game. The first launch extracts the arm64 ImGui native into the app's temporary directory; this can take a few seconds.
 8. Open the Anubis menu with its keybind (see **Options → Controls**) or use the HUD.

@@ -1,5 +1,5 @@
 # Release artifact (published as a GitHub Release asset, not committed)
-/Anubis Client 1.0 Mobile ARM64.jar
+/Anubis-1.0-Mobile-ARM64.jar
 
 # Local build work
 /build/.work-jar/

@@ -69,7 +69,7 @@ output next to the `build/` directory (or to the path passed as the third
 argument):
 
 ```
-Anubis Client 1.0 Mobile ARM64.jar
+Anubis-1.0-Mobile-ARM64.jar
 ```
 
 The patcher performs four changes:
@@ -90,8 +90,8 @@ the same jar still works on desktop x86-64.
 ## 3. Verify
 
 ```bash
-unzip -t "Anubis Client 1.0 Mobile ARM64.jar"
-unzip -p "Anubis Client 1.0 Mobile ARM64.jar" \
+unzip -t "Anubis-1.0-Mobile-ARM64.jar"
+unzip -p "Anubis-1.0-Mobile-ARM64.jar" \
   META-INF/jars/imgui-java-natives-linux-1.90.0.jar > /tmp/natives.jar
 unzip -l /tmp/natives.jar | grep imgui-java64
 ```
@@ -114,7 +114,7 @@ file /tmp/arm64.so
 Desktop smoke test (optional, requires the original desktop natives):
 
 ```bash
-unzip -p "Anubis Client 1.0 Mobile ARM64.jar" \
+unzip -p "Anubis-1.0-Mobile-ARM64.jar" \
   META-INF/jars/imgui-java-binding-1.90.0.jar > /tmp/binding.jar
 cat > /tmp/TestImGui.java <<'EOF'
 public class TestImGui {

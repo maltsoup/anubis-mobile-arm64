@@ -22,7 +22,7 @@ if [ -z "$ORIGINAL" ] || [ ! -f "$ORIGINAL" ]; then
 fi
 
 ARM64="${2:-$ROOT/libimgui-java64-arm64.so}"
-OUT="${3:-$(dirname "$ROOT")/Anubis Client 1.0 Mobile ARM64.jar}"
+OUT="${3:-$(dirname "$ROOT")/Anubis-1.0-Mobile-ARM64.jar}"
 
 if [ ! -f "$ARM64" ]; then
     echo "error: ARM64 native not found: $ARM64" >&2
