@@ -8,9 +8,9 @@ headless-AWT font fix from https://github.com/maltsoup/vexon-mobile-fix.
 
 Usage:
     python3 bundle-vexon-fix.py \
-        --anubis  ../Anubis-1.0-Mobile-ARM64.jar \
+        --anubis  ../Anubis-1.0-Mobile-ARM64-AnubisOnly.jar \
         --vexon   /path/to/Vexon-1.0.0-Mobile-Fix.jar \
-        --out     ../Anubis-1.0-Mobile-ARM64-VexonFix.jar
+        --out     ../Anubis-1.0-Mobile-ARM64.jar
 
 The script verifies both input SHA-256 values before writing anything. Use
 --skip-hash-check only for a locally rebuilt jar that intentionally differs
@@ -58,7 +58,7 @@ def check_nested_vexon(data: bytes) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--anubis", required=True, type=Path,
-                    help="Anubis-1.0-Mobile-ARM64.jar")
+                    help="Anubis-1.0-Mobile-ARM64-AnubisOnly.jar")
     ap.add_argument("--vexon", required=True, type=Path,
                     help="Vexon-1.0.0-Mobile-Fix.jar")
     ap.add_argument("--out", required=True, type=Path,

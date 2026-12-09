@@ -23,10 +23,11 @@ The jar bundles these Fabric API modules as nested jars:
 Copyright (c) FabricMC contributors. License: **Apache-2.0**. The license text
 is included inside each nested jar and in `build/licenses/Apache-2.0.txt`.
 
-## Vexon 1.0.0 (VexonFix build only)
+## Vexon 1.0.0 (main build only)
 
-The `Anubis-1.0-Mobile-ARM64-VexonFix.jar` build embeds
-`Vexon-1.0.0-Mobile-Fix.jar` as a nested Fabric mod.
+The `Anubis-1.0-Mobile-ARM64.jar` main build embeds
+`Vexon-1.0.0-Mobile-Fix.jar` as a nested Fabric mod. The
+`Anubis-1.0-Mobile-ARM64-AnubisOnly.jar` build does not.
 
 - Original **Vexon 1.0.0** by **3000IQPlay the haxor**
 - License declared in Vexon's `fabric.mod.json`: **CC0-1.0**

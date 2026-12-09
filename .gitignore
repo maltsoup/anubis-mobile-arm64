@@ -1,6 +1,6 @@
 # Release artifacts (published as GitHub Release assets, not committed)
 /Anubis-1.0-Mobile-ARM64.jar
-/Anubis-1.0-Mobile-ARM64-VexonFix.jar
+/Anubis-1.0-Mobile-ARM64-AnubisOnly.jar
 
 # Local build work
 /build/.work-jar/
@@ -8,5 +8,7 @@
 
 # Compiled classes and OS metadata
 *.class
+__pycache__/
+*.pyc
 .DS_Store
 Thumbs.db

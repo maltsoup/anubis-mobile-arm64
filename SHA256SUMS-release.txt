@@ -1,4 +1,4 @@
-# SHA-256 checksums for the v1.0-mobile-arm64-vexonfix release assets
+# SHA-256 checksums for the v1.1-mobile-arm64 release assets
 
-7e32d04be22fd0c5ea7ef957aad3d2c5259ee27db75184ddcb6c48427b81373e  Anubis-1.0-Mobile-ARM64-VexonFix.jar
-d02000b35bbfc43e63267171ca3e38a1c023b81219a78b519b40146670822493  Anubis-1.0-Mobile-ARM64.jar
+7e32d04be22fd0c5ea7ef957aad3d2c5259ee27db75184ddcb6c48427b81373e  Anubis-1.0-Mobile-ARM64.jar
+d02000b35bbfc43e63267171ca3e38a1c023b81219a78b519b40146670822493  Anubis-1.0-Mobile-ARM64-AnubisOnly.jar
